@@ -10,8 +10,8 @@ Specifically, we wanted to correct several limitations/design choices:
 Usage:
 To use the extensions, include the following code in your test class setup function:
 
-''''python
+```python
 
 from quali.testing.extensions import mocking_extensions
 mocking_extensions.bootstrap()
-''''
+```
