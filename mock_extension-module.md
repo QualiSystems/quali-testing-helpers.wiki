@@ -8,10 +8,20 @@ Specifically, we wanted to correct several limitations/design choices:
 4. You might be forced to use unnamed parameters in describing the assertion (because it must match how the function call uses these same arguments), which will make it harder to refactor and make the code less readable.
 
 Usage:
-To use the extensions, include the following code in your test class setup function:
+To enable the extensions, include the following code in your test class setup function:
 
 ```python
 
 from quali.testing.extensions import mocking_extensions
 mocking_extensions.bootstrap()
 ```
+This will add an additional function to the mock object. Here's an example usage:
+
+```python
+mock_obj = Mock()
+mock_obj.say(who="my", what="name", connector="is", target="dog")
+mock_obj.say.smarter_assert_called_once_with(TestMockingExtensions.StubbedClass.say, who="my", target="dog") 
+```
+As you can see, we're only checking the specific arguments we care about. The necessary ingredient is passing the real function object to the assertion as well, which allows the code to pull more spec data about its arguments and match them in a better way. This check does **not** depend on whether the user choice to use named params or not when he called this function. It will also fail if we forget a mandatory argument (that does not have a default value).
+
+For more examples, you can check out the [module tests](https://github.com/QualiSystems/quali-testing-helpers/blob/master/quali/test/extensions/test_mocking_extensions.py).
