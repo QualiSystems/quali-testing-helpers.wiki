@@ -8,7 +8,19 @@ Specifically, we wanted to correct several limitations/design choices:
 3. The test validates all parameters passed to the function, if you change the method signature and add some optional params, you'll break the test. 
 4. You might be forced to use unnamed parameters in describing the assertion (because it must match how the function call uses these same arguments), which will make it harder to refactor and make the code less readable.
 
-Usage:
+To reiterate one of the main problems. If my code looks like this:
+
+```python
+mocked_obj = Mock()
+mocked_obj.say('some_value', 'some_other_value') #This typically happens in 'real' code
+mocked_obj.assert_called_once_with('some_value','some_other_value')
+```
+The above code will **break** if I decide to change my code to call the same function in a different yet equivalent way:
+```python
+mocked_obj.say('some_value', 'some_other_value') #This typically happens in 'real' code
+```
+
+### How to use this package:
 To enable the extensions, include the following code in your test class setup function:
 
 ```python
